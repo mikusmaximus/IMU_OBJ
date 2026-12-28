@@ -69,4 +69,27 @@ class MainWindow(QMainWindow):
             QLabel {
                 color: #bfc4ce;
             }
+
+            QListWidget {
+                background-color: #252a34;
+                color: #e0e6ed;
+                border: 1px solid #3b4252;
+                border-radius: 5px;
+                outline: none;
+                padding: 4px;
+            }
+
+            QListWidget::item {
+                padding: 6px;
+                border-radius: 3px;
+            }
+
+            QListWidget::item:selected {
+                background-color: #3d526e;
+                color: #ffffff;
+            }
+
+            QListWidget::item:hover {
+                background-color: #323b49;
+            }
         """)

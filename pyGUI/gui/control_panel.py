@@ -2,7 +2,8 @@ from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
     QLabel,
-    QGroupBox
+    QGroupBox,
+    QListWidget
 )
 
 
@@ -21,15 +22,25 @@ class ControlPanel(QWidget):
         object_group = QGroupBox("Objects")
         object_layout = QVBoxLayout(object_group)
 
-        object_layout.addWidget(QLabel("No objects loaded"))
+        self.object_list = QListWidget()
+
+        object_layout.addWidget(self.object_list)
 
         # Camera controls
         camera_group = QGroupBox("Camera")
         camera_layout = QVBoxLayout(camera_group)
 
-        camera_layout.addWidget(QLabel("Camera controls"))
+        camera_layout.addWidget(
+            QLabel("Camera controls")
+        )
 
         layout.addWidget(object_group)
         layout.addWidget(camera_group)
 
         layout.addStretch()
+
+    def set_objects(self, object_names):
+
+        self.object_list.clear()
+
+        self.object_list.addItems(object_names)
