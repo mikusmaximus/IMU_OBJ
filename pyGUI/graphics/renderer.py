@@ -132,16 +132,7 @@ class Renderer:
 
         return matrix
 
-    @staticmethod
-    def view_matrix():
-
-        matrix = np.identity(4, dtype=np.float32)
-
-        matrix[2, 3] = -5.0
-
-        return matrix
-
-    def render(self, scene, width, height):
+    def render(self, scene, camera, width, height):
 
         if height <= 0 or width <= 0:
             return
@@ -164,7 +155,8 @@ class Renderer:
             100.0
         )
 
-        view = self.view_matrix()
+        # Obtain view matrix from the active camera
+        view = camera.view_matrix()
 
         model = np.identity(4, dtype=np.float32)
 

@@ -40,6 +40,37 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.viewport, stretch=1)
         layout.addWidget(self.telemetry_panel)
 
+        # ------------------------------------------
+        # CAMERA CONTROL CONNECTIONS
+        # ------------------------------------------
+
+        self.control_panel.camera_parameters_submitted.connect(
+            self.viewport.set_camera_parameters
+        )
+
+        self.control_panel.reset_camera_requested.connect(
+            self.viewport.reset_camera
+        )
+
+        self.control_panel.speeds_changed.connect(
+            self.viewport.set_movement_speeds
+        )
+
+        self.viewport.camera_changed.connect(
+            lambda: self.control_panel.set_camera_values(
+                self.viewport.camera
+            )
+        )
+
+        # Initialize displayed camera values
+        self.control_panel.set_camera_values(
+            self.viewport.camera
+        )
+
+        # ------------------------------------------
+        # DARK THEME
+        # ------------------------------------------
+
         self.setStyleSheet("""
             QMainWindow {
                 background-color: #181a20;
@@ -91,5 +122,34 @@ class MainWindow(QMainWindow):
 
             QListWidget::item:hover {
                 background-color: #323b49;
+            }
+
+            QLineEdit, QDoubleSpinBox {
+                background-color: #252a34;
+                color: #e0e6ed;
+                border: 1px solid #3b4252;
+                border-radius: 4px;
+                padding: 4px;
+                selection-background-color: #3d526e;
+            }
+
+            QLineEdit:focus, QDoubleSpinBox:focus {
+                border: 1px solid #6594c8;
+            }
+
+            QPushButton {
+                background-color: #303846;
+                color: #e0e6ed;
+                border: 1px solid #465365;
+                border-radius: 4px;
+                padding: 6px;
+            }
+
+            QPushButton:hover {
+                background-color: #3d526e;
+            }
+
+            QPushButton:pressed {
+                background-color: #26364b;
             }
         """)
